@@ -9,8 +9,13 @@ Describe a rule the way you'd explain it to a friend. TraderWAI turns it into a 
 ```text
 Using TraderWAI's backtest_strategy, test this on EUR/USD over the last 6 months:
 
-Buy when the London session (07:00 UTC onwards) breaks above the Asian range high (00:00-06:00 UTC).
-Stop loss below the Asian range low. Take profit at 2R. One trade per day, close any open trade at 16:00 UTC.
+Use fixed UTC times. Build each day's Asian range from one-minute bars opening from 00:00 inclusive to 06:00 exclusive. Skip incomplete ranges and count them separately.
+
+From 07:00 UTC, take the first completed minute that closes strictly above the frozen high. Use the next available bar open as the simulated entry, only if it is before 16:00. Ignore earlier wicks and later signals that day.
+
+Set the stop one price tick below the range low. Require a positive entry-to-stop distance R. Set the target at entry + 2R. Close any remainder at 16:00 UTC. If both exits are touched on a single bar and their order is unknown, count a stop first and report how often that convention mattered.
+
+State the spread, fees and slippage assumptions and report results after costs. If the available history or simulator cannot support these rules, name the limitation and show the actual test period and assumptions used.
 
 Show win rate, total R, max drawdown, number of trades and the worst losing streak.
 Then explain in plain words whether this is robust or just a handful of lucky trades.
