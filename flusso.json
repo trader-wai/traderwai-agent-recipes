@@ -1,0 +1,12 @@
+{
+  "schema": "flusso.strategy/v1",
+  "name": "EUR/USD opening range backtest",
+  "summary": "Backtest a fixed UTC range breakout with next-bar fills, a 2R target and explicit same-bar exit handling.",
+  "kind": "prompt",
+  "markets": [
+    "forex"
+  ],
+  "strategyType": "systematic_trend",
+  "decision": "hybrid",
+  "prompt": "recipes/backtest-an-idea.md"
+}
